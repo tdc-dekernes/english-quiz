@@ -2683,7 +2683,7 @@ var qrcode = function() {
 // بنك أسئلة اللغة الإنجليزية — الصف الثالث الإعدادي — الترم الأول
 // ١٢ نموذجًا استرشاديًا (النماذج ١–١٢) بنص الأسئلة الرسمي وإجاباتها الرسمية من نماذج الإجابة.
 // النموذج ١٣ مش منشور له نموذج إجابة رسمي، فمكانه ملحق المذكرة مش البنك المصحح.
-const BANK_EN = [
+const BANK_EN = const BANK_EN = [
  {
   "n": "1",
   "s": "النموذج الاسترشادي الأول",
@@ -3782,9 +3782,9 @@ const BANK_EN = [
   "gt": "خامسًا: أكمل الجمل بالصيغة الصحيحة للكلمة بين القوسين",
   "ord": 65,
   "type": "essay",
-  "q": "....................",
-  "e": "I haven't seen (not see) the movie yet.",
-  "ma": "I haven't seen (not see) the movie yet."
+  "q": "I .................... (not see) the movie yet.",
+  "e": "I haven't seen the movie yet.",
+  "ma": "I haven't seen the movie yet."
  },
  {
   "n": "2",
@@ -3892,15 +3892,15 @@ const BANK_EN = [
   "gt": "أولًا: اختر الإجابة الصحيحة (المفردات)",
   "ord": 72,
   "type": "mcq",
-  "q": "The synonym of \"kind\" is .................... .",
+  "q": "My brothers and sisters are my .................... .",
   "o": [
-   "cruel",
-   "unkind",
-   "great",
-   "friendly"
+   "relatives",
+   "siblings",
+   "strangers",
+   "neighbours"
   ],
-  "a": 3,
-  "e": "الإجابة الرسمية كما وردت في نموذج إجابة النموذج."
+  "a": 1,
+  "e": "من كتاب الوزارة — ص ٢٦، مفردات الوحدة الثانية (siblings)."
  },
  {
   "n": "4",
@@ -4055,15 +4055,15 @@ const BANK_EN = [
   "ord": 81,
   "stim": "The School Garden Project — من كتاب القارئ المقرر (The Reader)",
   "type": "mcq",
-  "q": "Some members wanted to .................... , but Zeina encouraged them to go on.",
+  "q": "A .................... friend listens to you and helps you when you are sad.",
   "o": [
-   "quit",
-   "compose",
-   "create",
-   "innovate"
+   "supportive",
+   "careless",
+   "selfish",
+   "silent"
   ],
   "a": 0,
-  "e": "الإجابة الرسمية كما وردت في نموذج إجابة النموذج."
+  "e": "من كتاب الوزارة — ص ٢٦، مفردات الوحدة الثانية (supportive)."
  },
  {
   "n": "2",
@@ -4108,13 +4108,13 @@ const BANK_EN = [
   "mi": 4,
   "seq": 84,
   "gid": "m4-s3",
-  "gt": "ثالثًا: القصة — أجب عن الأسئلة",
+  "gt": "ثانيًا: اقرأ النص ثم أجب عن الأسئلة",
   "ord": 84,
-  "stim": "The School Garden Project — من كتاب القارئ المقرر (The Reader)",
   "type": "essay",
-  "q": "What do you think helped Zeina stay motivated when things were hard?",
-  "e": "Her ambition, determination, and belief that small ideas can lead to big changes helped her stay motivated.",
-  "ma": "Her ambition, determination, and belief that small ideas can lead to big changes helped her stay motivated."
+  "q": "According to the text, mention two things that stories help us do.",
+  "e": "They help us understand people better and respect different ideas, and they show us how to face challenges in real life.",
+  "ma": "They help us understand people better and respect different ideas, and they show us how to face challenges in real life.",
+  "stim": "The School Garden Project — من كتاب القارئ المقرر (The Reader)"
  },
  {
   "n": "1",
@@ -4207,12 +4207,12 @@ const BANK_EN = [
   "mi": 4,
   "seq": 91,
   "gid": "m4-s6",
-  "gt": "سادسًا: أكمل الحوار",
+  "gt": "ثانيًا: اقرأ النص ثم أجب عن الأسئلة",
   "ord": 91,
   "type": "essay",
-  "q": "Complete the following dialogue:\n2.5 Marks\n\n 2.5 Marks\n Salma and Mona are planning for a picnic.\nSalma: How are you, Mona?\nMona: \nMona: (1) ....................\nSalma: We are planning a picnic for tomorrow. Would you like to join us?\nMona: I'd love to!\nMona: (2) ....................\nSalma: To Saad Zaghloul Garden.\nMona: That's great! I like that place!\nSalma: \nSalma: (3) ....................\nMona: I think the weather will be fine. The forecast says that.\nSalma: I hope we'll enjoy our time.\nMona: \nMona: (4) ....................\n ",
-  "e": "(1) I'm fine, thank you .\n(2) Where are you going ?\n(3) What do you think the weather will be like ?\n(4) Me too / I hope so, too .",
-  "ma": "(1) I'm fine, thank you .\n(2) Where are you going ?\n(3) What do you think the weather will be like ?\n(4) Me too / I hope so, too ."
+  "q": "Mention two fields where AI is used today, according to the text.",
+  "e": "Healthcare (it helps doctors diagnose diseases quickly and accurately) and education (it provides personalized learning experiences); it is also used in transportation, banking, agriculture and customer service.",
+  "ma": "Healthcare (it helps doctors diagnose diseases quickly and accurately) and education (it provides personalized learning experiences); it is also used in transportation, banking, agriculture and customer service."
  },
  {
   "n": "1",
@@ -4221,12 +4221,12 @@ const BANK_EN = [
   "mi": 4,
   "seq": 92,
   "gid": "m4-s7",
-  "gt": "سابعًا: التعبير الكتابي",
+  "gt": "خامسًا: أكمل الجمل بالصيغة الصحيحة للكلمة بين القوسين",
   "ord": 92,
   "type": "essay",
-  "q": "following: \" Balancing Screen Time \"",
-  "e": "Balancing screen time is very important in our modern life. Today, students use smartphones, tablets, and computers every day to study, communicate, and watch videos. While technology is very helpful, spending too many hours looking at screens can harm our eyes, affect our sleep, and make us inactive. To stay healthy, we should set clear daily limits for entertainment and take regular breaks while studying online. We should also avoid using phones before bedtime. Instead, we can replace extra screen time with useful activities like reading books, playing sports, or spending quality time with family and friends. In short, using screens wisely helps us enjoy technology without losing our health or real-life connections.",
-  "ma": "Balancing screen time is very important in our modern life. Today, students use smartphones, tablets, and computers every day to study, communicate, and watch videos. While technology is very helpful, spending too many hours looking at screens can harm our eyes, affect our sleep, and make us inactive. To stay healthy, we should set clear daily limits for entertainment and take regular breaks while studying online. We should also avoid using phones before bedtime. Instead, we can replace extra screen time with useful activities like reading books, playing sports, or spending quality time with family and friends. In short, using screens wisely helps us enjoy technology without losing our health or real-life connections."
+  "q": "You .................... (must) make noise in the library.",
+  "e": "mustn't",
+  "ma": "mustn't"
  },
  {
   "n": "1",
@@ -4339,15 +4339,15 @@ const BANK_EN = [
   "ord": 98,
   "stim": "Aya used to think that good communication meant talking a lot. During a class activity, however, she learned that listening was important. Her group had to plan a school event, and everyone had a different idea. At first, they spoke at the same time and made little progress. Their teacher suggested that each student should listen carefully before replying. Aya began to ask questions instead of judging ideas immediately. The group then combined the best suggestions and created a simple plan. They also decided to keep their phones away during the meeting so that everyone could concentrate. By the end of the meeting, the students had finished their plan and felt proud of their teamwork. Aya realized that communication is not only about sending messages. It is also about understanding other people, respecting differences and finding solutions together. She later used the same approach when she had a disagreement with her younger brother.",
   "type": "mcq",
-  "q": "What did Aya learn during the class activity?",
+  "q": "We should be .................... when we speak to our parents and teachers.",
   "o": [
-   "Speaking was more important than listening.",
-   "Listening was an important part of communication.",
-   "Phones always improved teamwork.",
-   "Everyone should have the same opinion."
+   "respectful",
+   "noisy",
+   "lazy",
+   "angry"
   ],
-  "a": 1,
-  "e": "الإجابة الرسمية كما وردت في نموذج إجابة النموذج."
+  "a": 0,
+  "e": "من كتاب الوزارة — ص ٢٦، مفردات الوحدة الثانية (respectful)."
  },
  {
   "n": "2",
@@ -4360,15 +4360,15 @@ const BANK_EN = [
   "ord": 99,
   "stim": "Aya used to think that good communication meant talking a lot. During a class activity, however, she learned that listening was important. Her group had to plan a school event, and everyone had a different idea. At first, they spoke at the same time and made little progress. Their teacher suggested that each student should listen carefully before replying. Aya began to ask questions instead of judging ideas immediately. The group then combined the best suggestions and created a simple plan. They also decided to keep their phones away during the meeting so that everyone could concentrate. By the end of the meeting, the students had finished their plan and felt proud of their teamwork. Aya realized that communication is not only about sending messages. It is also about understanding other people, respecting differences and finding solutions together. She later used the same approach when she had a disagreement with her younger brother.",
   "type": "mcq",
-  "q": "The word \"combined\" means .................... .",
+  "q": "To .................... a problem means to find a good solution for it.",
   "o": [
-   "put together",
-   "got separated",
-   "forgot",
-   "rejected"
+   "resolve",
+   "repeat",
+   "refuse",
+   "remove"
   ],
   "a": 0,
-  "e": "الإجابة الرسمية كما وردت في نموذج إجابة النموذج."
+  "e": "من كتاب الوزارة — ص ٢٦، مفردات الوحدة الثانية (resolve)."
  },
  {
   "n": "3",
@@ -4377,13 +4377,12 @@ const BANK_EN = [
   "mi": 5,
   "seq": 100,
   "gid": "m5-s2",
-  "gt": "ثانيًا: اقرأ النص ثم أجب عن الأسئلة",
+  "gt": "خامسًا: أكمل الجمل بالصيغة الصحيحة للكلمة بين القوسين",
   "ord": 100,
-  "stim": "Aya used to think that good communication meant talking a lot. During a class activity, however, she learned that listening was important. Her group had to plan a school event, and everyone had a different idea. At first, they spoke at the same time and made little progress. Their teacher suggested that each student should listen carefully before replying. Aya began to ask questions instead of judging ideas immediately. The group then combined the best suggestions and created a simple plan. They also decided to keep their phones away during the meeting so that everyone could concentrate. By the end of the meeting, the students had finished their plan and felt proud of their teamwork. Aya realized that communication is not only about sending messages. It is also about understanding other people, respecting differences and finding solutions together. She later used the same approach when she had a disagreement with her younger brother.",
   "type": "essay",
-  "q": "Why did the group make little progress at first?",
-  "e": "Because everyone had a different idea and they spoke at the same time without listening.",
-  "ma": "Because everyone had a different idea and they spoke at the same time without listening."
+  "q": "If I had known the answer, I .................... (tell) you.",
+  "e": "would have told",
+  "ma": "would have told"
  },
  {
   "n": "4",
@@ -4392,13 +4391,12 @@ const BANK_EN = [
   "mi": 5,
   "seq": 101,
   "gid": "m5-s2",
-  "gt": "ثانيًا: اقرأ النص ثم أجب عن الأسئلة",
+  "gt": "خامسًا: أكمل الجمل بالصيغة الصحيحة للكلمة بين القوسين",
   "ord": 101,
-  "stim": "Aya used to think that good communication meant talking a lot. During a class activity, however, she learned that listening was important. Her group had to plan a school event, and everyone had a different idea. At first, they spoke at the same time and made little progress. Their teacher suggested that each student should listen carefully before replying. Aya began to ask questions instead of judging ideas immediately. The group then combined the best suggestions and created a simple plan. They also decided to keep their phones away during the meeting so that everyone could concentrate. By the end of the meeting, the students had finished their plan and felt proud of their teamwork. Aya realized that communication is not only about sending messages. It is also about understanding other people, respecting differences and finding solutions together. She later used the same approach when she had a disagreement with her younger brother.",
   "type": "essay",
-  "q": "What did the teacher suggest?",
-  "e": "The teacher suggested that each student should listen carefully before replying.",
-  "ma": "The teacher suggested that each student should listen carefully before replying."
+  "q": "She .................... (study) English for three years.",
+  "e": "has studied",
+  "ma": "has studied"
  },
  {
   "n": "5",
@@ -4407,13 +4405,12 @@ const BANK_EN = [
   "mi": 5,
   "seq": 102,
   "gid": "m5-s2",
-  "gt": "ثانيًا: اقرأ النص ثم أجب عن الأسئلة",
+  "gt": "سادسًا: أكمل الحوار",
   "ord": 102,
-  "stim": "Aya used to think that good communication meant talking a lot. During a class activity, however, she learned that listening was important. Her group had to plan a school event, and everyone had a different idea. At first, they spoke at the same time and made little progress. Their teacher suggested that each student should listen carefully before replying. Aya began to ask questions instead of judging ideas immediately. The group then combined the best suggestions and created a simple plan. They also decided to keep their phones away during the meeting so that everyone could concentrate. By the end of the meeting, the students had finished their plan and felt proud of their teamwork. Aya realized that communication is not only about sending messages. It is also about understanding other people, respecting differences and finding solutions together. She later used the same approach when she had a disagreement with her younger brother.",
   "type": "essay",
-  "q": "Mention two things the students did to improve their meeting.",
-  "e": "They listened carefully before replying, asked questions instead of judging ideas, combined the best suggestions, and kept their phones away.",
-  "ma": "They listened carefully before replying, asked questions instead of judging ideas, combined the best suggestions, and kept their phones away."
+  "q": "Complete the following dialogue:\nA student is talking to the school librarian about borrowing a book.\nStudent: Good morning. (1) .................... ?\nLibrarian: Yes, of course. Which book do you need?\nStudent: (2) .................... .\nLibrarian: You can keep it for two weeks.\nStudent: (3) .................... .\nLibrarian: You're welcome.",
+  "e": "(1) Can I borrow a book, please?\n(2) I need a book about artificial intelligence.\n(3) Thank you very much.",
+  "ma": "(1) Can I borrow a book, please?\n(2) I need a book about artificial intelligence.\n(3) Thank you very much."
  },
  {
   "n": "6",
@@ -4422,13 +4419,12 @@ const BANK_EN = [
   "mi": 5,
   "seq": 103,
   "gid": "m5-s2",
-  "gt": "ثانيًا: اقرأ النص ثم أجب عن الأسئلة",
+  "gt": "سادسًا: أكمل الحوار",
   "ord": 103,
-  "stim": "Aya used to think that good communication meant talking a lot. During a class activity, however, she learned that listening was important. Her group had to plan a school event, and everyone had a different idea. At first, they spoke at the same time and made little progress. Their teacher suggested that each student should listen carefully before replying. Aya began to ask questions instead of judging ideas immediately. The group then combined the best suggestions and created a simple plan. They also decided to keep their phones away during the meeting so that everyone could concentrate. By the end of the meeting, the students had finished their plan and felt proud of their teamwork. Aya realized that communication is not only about sending messages. It is also about understanding other people, respecting differences and finding solutions together. She later used the same approach when she had a disagreement with her younger brother.",
   "type": "essay",
-  "q": "What can you infer about Aya's way of dealing with disagreements after the activity?",
-  "e": "She became calmer, listened carefully to others, respected different opinions, and worked together to find solutions.",
-  "ma": "She became calmer, listened carefully to others, respected different opinions, and worked together to find solutions."
+  "q": "Complete the following dialogue:\nTwo friends are planning a school trip.\nAli: (1) .................... ?\nOmar: We are going to visit the Egyptian Museum next Friday.\nAli: (2) .................... ?\nOmar: We will meet at school at eight o'clock.\nAli: (3) .................... .\nOmar: See you then.",
+  "e": "(1) Where are we going on the school trip?\n(2) What time will we meet?\n(3) That's a great idea. See you on Friday.",
+  "ma": "(1) Where are we going on the school trip?\n(2) What time will we meet?\n(3) That's a great idea. See you on Friday."
  },
  {
   "n": "1",
@@ -4462,15 +4458,15 @@ const BANK_EN = [
   "ord": 105,
   "stim": "The School Garden Project — من كتاب القارئ المقرر (The Reader)",
   "type": "mcq",
-  "q": "The students were no longer just classmates, they were .................... .",
+  "q": "Talking .................... means talking to someone in person, not online.",
   "o": [
-   "teachers",
-   "a team",
-   "a game",
-   "tourists"
+   "face-to-face",
+   "far away",
+   "by mistake",
+   "in public"
   ],
-  "a": 1,
-  "e": "الإجابة الرسمية كما وردت في نموذج إجابة النموذج."
+  "a": 0,
+  "e": "من كتاب الوزارة — ص ٢٦، مفردات الوحدة الثانية (face-to-face)."
  },
  {
   "n": "3",
@@ -4927,8 +4923,8 @@ const BANK_EN = [
   "ord": 133,
   "type": "essay",
   "q": "We have lived in Giza since 2020. (for)",
-  "e": "We have lived in Giza for 7 years.",
-  "ma": "We have lived in Giza for 7 years."
+  "e": "We have lived in Giza for 6 years.",
+  "ma": "We have lived in Giza for 6 years."
  },
  {
   "n": "1",
@@ -4968,9 +4964,9 @@ const BANK_EN = [
   "gt": "خامسًا: أكمل الجمل بالصيغة الصحيحة للكلمة بين القوسين",
   "ord": 136,
   "type": "essay",
-  "q": "....................",
-  "e": "If he had driven carefully, he would have avoided (avoid) the accident.",
-  "ma": "If he had driven carefully, he would have avoided (avoid) the accident."
+  "q": "If he had driven carefully, he .................... (avoid) the accident.",
+  "e": "If he had driven carefully, he would have avoided the accident.",
+  "ma": "would have avoided"
  },
  {
   "n": "1",
@@ -4996,9 +4992,9 @@ const BANK_EN = [
   "gt": "سابعًا: التعبير الكتابي",
   "ord": 138,
   "type": "essay",
-  "q": "\" Screen time habits \"",
-  "e": "Screen time habits are important for everyone, especially for students today. While digital devices help us study, learn new skills, and connect with friends, spending too much time staring at screens can cause eye strain, poor sleep, and a lack of physical activity. To maintain a healthy lifestyle, we should establish clear daily limits for entertainment and take regular breaks during study sessions. It is also wise to avoid screens right before bedtime. Instead, we can engage in offline activities such as reading physical books, playing outdoor sports, or spending quality time with family. Balancing our daily screen time ensures we enjoy the benefits of technology without harming our health.",
-  "ma": "Screen time habits are important for everyone, especially for students today. While digital devices help us study, learn new skills, and connect with friends, spending too much time staring at screens can cause eye strain, poor sleep, and a lack of physical activity. To maintain a healthy lifestyle, we should establish clear daily limits for entertainment and take regular breaks during study sessions. It is also wise to avoid screens right before bedtime. Instead, we can engage in offline activities such as reading physical books, playing outdoor sports, or spending quality time with family. Balancing our daily screen time ensures we enjoy the benefits of technology without harming our health."
+  "q": "Write a paragraph of about ONE HUNDRED AND TEN (110) words on: \"The values you stand for\"",
+  "e": "مهمة كتابة من كتاب الوزارة — ص ٢٣",
+  "ma": ""
  },
  {
   "n": "1",
@@ -5050,15 +5046,15 @@ const BANK_EN = [
   "gt": "أولًا: اختر الإجابة الصحيحة (المفردات)",
   "ord": 141,
   "type": "mcq",
-  "q": "To solve a problem, we should think of better .",
+  "q": "Robots can .................... doctors during difficult surgeries.",
   "o": [
-   "screens",
-   "solutions",
-   "cars",
-   "food"
+   "assist",
+   "stop",
+   "avoid",
+   "refuse"
   ],
-  "a": 1,
-  "e": "الإجابة الرسمية كما وردت في نموذج إجابة النموذج."
+  "a": 0,
+  "e": "من كتاب الوزارة — ص ٥٠، مفردات الوحدة الثالثة (assist)."
  },
  {
   "n": "4",
@@ -5396,15 +5392,15 @@ const BANK_EN = [
   "gt": "أولًا: اختر الإجابة الصحيحة (المفردات)",
   "ord": 162,
   "type": "mcq",
-  "q": "We add the suffix \"..........\" to make the adjective from \"understand\".",
+  "q": "Writing stories and drawing pictures need a lot of .................... .",
   "o": [
-   "-ing ✓",
-   "-ed",
-   "-ful",
-   "-ness"
+   "creativity",
+   "silence",
+   "weakness",
+   "traffic"
   ],
   "a": 0,
-  "e": "الإجابة الرسمية كما وردت في نموذج إجابة النموذج."
+  "e": "من كتاب الوزارة — ص ٥٠، مفردات الوحدة الثالثة (creativity)."
  },
  {
   "n": "2",
@@ -5599,15 +5595,15 @@ const BANK_EN = [
   "ord": 173,
   "stim": "The School Garden Project — من كتاب القارئ المقرر (The Reader)",
   "type": "mcq",
-  "q": "Being .......... helped Zeina become a good leader.",
+  "q": "Doctors use robots in some .................... to help their patients.",
   "o": [
-   "bad",
-   "evil",
-   "beautiful",
-   "honest ✓"
+   "surgeries",
+   "journeys",
+   "matches",
+   "messages"
   ],
-  "a": 3,
-  "e": "الإجابة الرسمية كما وردت في نموذج إجابة النموذج."
+  "a": 0,
+  "e": "من كتاب الوزارة — ص ٥٠، مفردات الوحدة الثالثة (surgeries)."
  },
  {
   "n": "3",
@@ -5723,12 +5719,12 @@ const BANK_EN = [
   "mi": 8,
   "seq": 181,
   "gid": "m8-s5",
-  "gt": "خامسًا: أكمل الجمل بالصيغة الصحيحة للكلمة بين القوسين",
+  "gt": "سابعًا: التعبير الكتابي",
   "ord": 181,
   "type": "essay",
-  "q": "Mazen .................... (say) it was an interesting story.",
-  "e": "Mazen said (say) it was an interesting story.",
-  "ma": "Mazen said (say) it was an interesting story."
+  "q": "Write an email to your friend of about ONE HUNDRED AND TEN (110) words about the benefits of AI in the future.",
+  "e": "مهمة كتابة من كتاب الوزارة — ص ٥٠",
+  "ma": ""
  },
  {
   "n": "3",
@@ -6006,15 +6002,15 @@ const BANK_EN = [
   "ord": 197,
   "stim": "The School Garden Project — من كتاب القارئ المقرر (The Reader)",
   "type": "mcq",
-  "q": "Zeina wrote a .................... to present her idea to the other students.",
+  "q": "The internet gives us .................... answers to our questions.",
   "o": [
-   "poster",
-   "letter",
-   "proposal",
-   "message"
+   "instant",
+   "ancient",
+   "empty",
+   "narrow"
   ],
-  "a": 2,
-  "e": "الإجابة الرسمية كما وردت في نموذج إجابة النموذج."
+  "a": 0,
+  "e": "من كتاب الوزارة — ص ٥٠، مفردات الوحدة الثالثة (instant)."
  },
  {
   "n": "3",
@@ -6154,9 +6150,9 @@ const BANK_EN = [
   "gt": "سابعًا: التعبير الكتابي",
   "ord": 207,
   "type": "essay",
-  "q": "Write a paragraph of ONE HUNDRED AND TEN (110) words on: \"Screen times and your daily activities\"",
-  "e": "Nowadays, screens are a big part of our daily lives. We use smartphones, tablets, and computers to study, chat with friends, and watch videos. However, spending too much time in front of screens can be harmful. It may cause eye strain, headaches, and lack of sleep. It can also make us less active and distract us from our studies. That's why I try to organize my screen time wisely. I use my phone for no more than two hours a day, and I never use it before bed. Instead, I spend my free time reading books, playing football, and helping my family. In my opinion, balancing screen time with healthy activities keeps our bodies and minds strong.",
-  "ma": "Nowadays, screens are a big part of our daily lives. We use smartphones, tablets, and computers to study, chat with friends, and watch videos. However, spending too much time in front of screens can be harmful. It may cause eye strain, headaches, and lack of sleep. It can also make us less active and distract us from our studies. That's why I try to organize my screen time wisely. I use my phone for no more than two hours a day, and I never use it before bed. Instead, I spend my free time reading books, playing football, and helping my family. In my opinion, balancing screen time with healthy activities keeps our bodies and minds strong."
+  "q": "Write a paragraph of about ONE HUNDRED AND TEN (110) words about using the design thinking process to solve a problem.",
+  "e": "مهمة كتابة من كتاب الوزارة — ص ٨١",
+  "ma": ""
  },
  {
   "n": "1",
@@ -6228,15 +6224,15 @@ const BANK_EN = [
   "gt": "أولًا: اختر الإجابة الصحيحة (المفردات)",
   "ord": 211,
   "type": "mcq",
-  "q": "These beliefs .................... my character and show me what's right.",
+  "q": "Our .................... this term is to finish the project on time.",
   "o": [
-   "shade",
-   "share",
-   "shape",
-   "shop"
+   "goal",
+   "game",
+   "guest",
+   "grade"
   ],
-  "a": 2,
-  "e": "الإجابة الرسمية كما وردت في نموذج إجابة النموذج."
+  "a": 0,
+  "e": "من كتاب الوزارة — ص ٥٧، مفردات الوحدة الرابعة (goal)."
  },
  {
   "n": "5",
@@ -6540,9 +6536,9 @@ const BANK_EN = [
   "gt": "سابعًا: التعبير الكتابي",
   "ord": 230,
   "type": "essay",
-  "q": "Write a text of ONE HUNDRED and TEN (110) words on: \"How to Balance the Time You Spend on Screens\"",
-  "e": "Balancing the time we spend on screens is essential for our physical health and mental well-being in today's digital age. While smartphones and computers are helpful for studying and connecting with friends, excessive screen time can cause eye strain, poor sleep, and a lack of physical activity. To maintain a healthy lifestyle, we should set clear daily limits for entertainment and take regular breaks during study sessions. It is also important to turn off all devices at least an hour before bedtime. Instead, we can engage in offline activities like reading books, playing sports outdoors, and spending quality time with family. Using screens wisely helps us enjoy technology without losing our real-life connections.",
-  "ma": "Balancing the time we spend on screens is essential for our physical health and mental well-being in today's digital age. While smartphones and computers are helpful for studying and connecting with friends, excessive screen time can cause eye strain, poor sleep, and a lack of physical activity. To maintain a healthy lifestyle, we should set clear daily limits for entertainment and take regular breaks during study sessions. It is also important to turn off all devices at least an hour before bedtime. Instead, we can engage in offline activities like reading books, playing sports outdoors, and spending quality time with family. Using screens wisely helps us enjoy technology without losing our real-life connections."
+  "q": "Write a review of about ONE HUNDRED AND TEN (110) words about a story you have read.",
+  "e": "مهمة كتابة من كتاب الوزارة — ص ٧٠",
+  "ma": ""
  },
  {
   "n": "1",
@@ -6594,15 +6590,15 @@ const BANK_EN = [
   "gt": "أولًا: اختر الإجابة الصحيحة (المفردات)",
   "ord": 233,
   "type": "mcq",
-  "q": ".................... means learning more about who you are.",
+  "q": "The museum has .................... things from different countries.",
   "o": [
-   "Self-discovery",
-   "Curiosity",
-   "Resilience",
-   "Popularity"
+   "various",
+   "similar",
+   "empty",
+   "narrow"
   ],
   "a": 0,
-  "e": "الإجابة الرسمية كما وردت في نموذج إجابة النموذج."
+  "e": "من كتاب الوزارة — ص ٨٤، مفردات الوحدة السادسة (various)."
  },
  {
   "n": "4",
@@ -6778,15 +6774,15 @@ const BANK_EN = [
   "ord": 243,
   "stim": "The School Garden Project — من كتاب القارئ المقرر (The Reader)",
   "type": "mcq",
-  "q": "Some members wanted to ...................., but Zeina encouraged them to go on.",
+  "q": "The teacher gave us some .................... to improve our writing.",
   "o": [
-   "quit",
-   "compose",
-   "create",
-   "innovate"
+   "recommendations",
+   "celebrations",
+   "invitations",
+   "preparations"
   ],
   "a": 0,
-  "e": "الإجابة الرسمية كما وردت في نموذج إجابة النموذج."
+  "e": "من كتاب الوزارة — ص ٨٦، مفردات الوحدة السادسة (recommendations)."
  },
  {
   "n": "3",
@@ -6795,13 +6791,12 @@ const BANK_EN = [
   "mi": 11,
   "seq": 244,
   "gid": "m11-s3",
-  "gt": "ثالثًا: القصة — أجب عن الأسئلة",
+  "gt": "سابعًا: التعبير الكتابي",
   "ord": 244,
-  "stim": "The School Garden Project — من كتاب القارئ المقرر (The Reader)",
   "type": "essay",
-  "q": "How did the project affect Nancy and Amal?",
-  "e": "Amal, who had almost quit, became one of the most dedicated gardeners, while Nancy discovered a love for growing food and wanted to study agriculture.",
-  "ma": "Amal, who had almost quit, became one of the most dedicated gardeners, while Nancy discovered a love for growing food and wanted to study agriculture."
+  "q": "Write a paragraph of about ONE HUNDRED AND TEN (110) words about how your core values shape your identity.",
+  "e": "مهمة كتابة من كتاب الوزارة — ص ٢٤",
+  "ma": ""
  },
  {
   "n": "4",
@@ -7143,15 +7138,15 @@ const BANK_EN = [
   "ord": 265,
   "stim": "The School Garden Project — من كتاب القارئ المقرر (The Reader)",
   "type": "mcq",
-  "q": "Zeina felt ........................................ when students laughed at her.",
+  "q": "It is .................... to blame someone before you know the truth.",
   "o": [
-   "happy",
-   "tired",
-   "hurt",
-   "proud"
+   "unfair",
+   "honest",
+   "polite",
+   "useful"
   ],
-  "a": 2,
-  "e": "الإجابة الرسمية كما وردت في نموذج إجابة النموذج."
+  "a": 0,
+  "e": "من كتاب الوزارة — ص ٨٦، مفردات الوحدة السادسة (unfair)."
  },
  {
   "n": "2",
@@ -7164,15 +7159,15 @@ const BANK_EN = [
   "ord": 266,
   "stim": "The School Garden Project — من كتاب القارئ المقرر (The Reader)",
   "type": "mcq",
-  "q": "The Garden became a ........................................ of what students can do together.",
+  "q": "When you disagree with a friend, stay .................... and listen to him.",
   "o": [
-   "feeling",
-   "symbol",
-   "plan",
-   "rule"
+   "calm",
+   "angry",
+   "noisy",
+   "busy"
   ],
-  "a": 1,
-  "e": "الإجابة الرسمية كما وردت في نموذج إجابة النموذج."
+  "a": 0,
+  "e": "من كتاب الوزارة — ص ٨٦، مفردات الوحدة السادسة (calm)."
  },
  {
   "n": "3",
