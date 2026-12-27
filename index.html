@@ -3410,7 +3410,7 @@ const BANK_EN = [
   "gt": "خامسًا: أكمل الجمل بالصيغة الصحيحة للكلمة بين القوسين",
   "ord": 43,
   "type": "essay",
-  "q": "You .................... (must) follow safety rules.",
+  "q": "You .................... (mustn't) follow safety rules.",
   "e": "must",
   "ma": "must"
  },
@@ -3810,7 +3810,7 @@ const BANK_EN = [
   "gt": "خامسًا: أكمل الجمل بالصيغة الصحيحة للكلمة بين القوسين",
   "ord": 67,
   "type": "essay",
-  "q": ".................... (Don't) explore ideas from only one person or point of view.",
+  "q": ".................... (Didn't) explore ideas from only one person or point of view.",
   "e": "Don't",
   "ma": "Don't"
  },
@@ -4224,7 +4224,7 @@ const BANK_EN = [
   "gt": "خامسًا: أكمل الجمل بالصيغة الصحيحة للكلمة بين القوسين",
   "ord": 92,
   "type": "essay",
-  "q": "You .................... (mustn't) make noise in the library.",
+  "q": "You .................... (must) make noise in the library.",
   "e": "mustn't",
   "ma": "mustn't"
  },
@@ -5006,7 +5006,7 @@ const BANK_EN = [
   "gt": "أولًا: اختر الإجابة الصحيحة (المفردات)",
   "ord": 139,
   "type": "mcq",
-  "q": "The storm was very .................... and destroyed many houses.",
+  "q": "The storm was very and destroyed many houses.",
   "o": [
    "powerful",
    "small",
@@ -5026,7 +5026,7 @@ const BANK_EN = [
   "gt": "أولًا: اختر الإجابة الصحيحة (المفردات)",
   "ord": 140,
   "type": "mcq",
-  "q": "When we help others, we make them .................... .",
+  "q": "When we help others, we make them .",
   "o": [
    "angry",
    "happy",
@@ -5066,7 +5066,7 @@ const BANK_EN = [
   "gt": "أولًا: اختر الإجابة الصحيحة (المفردات)",
   "ord": 142,
   "type": "mcq",
-  "q": "The underlined pronoun \"they\" refers to .................... .",
+  "q": "The underlined pronoun \"they\" refers to .",
   "o": [
    "schools",
    "helping",
@@ -5209,7 +5209,7 @@ const BANK_EN = [
   "ord": 150,
   "stim": "The School Garden Project — من كتاب القارئ المقرر (The Reader)",
   "type": "mcq",
-  "q": "Nancy enjoyed .................... .",
+  "q": "Nancy enjoyed .",
   "o": [
    "writing stories",
    "drawing maps",
@@ -6508,7 +6508,7 @@ const BANK_EN = [
   "gt": "خامسًا: أكمل الجمل بالصيغة الصحيحة للكلمة بين القوسين",
   "ord": 228,
   "type": "essay",
-  "q": "You .................... (must) use a strong password to be safe online.",
+  "q": "You .................... (mustn't) use a strong password to be safe online.",
   "e": "You must use a strong password to be safe online.",
   "ma": "You must use a strong password to be safe online."
  },
@@ -7265,7 +7265,7 @@ const BANK_EN = [
   "gt": "خامسًا: أكمل الجمل بالصيغة الصحيحة للكلمة بين القوسين",
   "ord": 273,
   "type": "essay",
-  "q": "You mustn't .................... (tell) personal information to strangers online.",
+  "q": "You mustn't .................... (told) personal information to strangers online.",
   "e": "You mustn't tell personal information to strangers online.",
   "ma": "You mustn't tell personal information to strangers online."
  },
@@ -8302,6 +8302,27 @@ function openCertInBrowser(){
   }
   try{ location.href = certIntentUrl(pack.url); return true; }catch(e){ return false; }
 }
+/* وضع «عرض وتحميل فقط» لما الصفحة تتفتح من لينك الشهادة */
+function lockCertView(nm, sc){
+  try{
+    var row = document.querySelector("#scResult .row2");
+    if(row) row.style.display = "none";
+    var rv = $("review"); if(rv){ rv.innerHTML = ""; rv.style.display = "none"; }
+    var box = document.getElementById("certLocked");
+    if(!box){
+      box = document.createElement("div");
+      box.id = "certLocked";
+      box.style.cssText = "margin:12px 0 6px;padding:14px;border-radius:14px;background:#FBF3DC;border:1px solid #E6DCC4;text-align:center;font-size:17px;color:#0A5C50;line-height:2.1";
+      if(row && row.parentNode) row.parentNode.insertBefore(box, row);
+      else $("scResult").appendChild(box);
+    }
+    box.innerHTML = "";
+    var l1 = document.createElement("div"); l1.style.fontWeight = "800"; l1.textContent = "الاسم: " + (nm || "—");
+    var l2 = document.createElement("div"); l2.textContent = "المدرسة: " + (sc || "—");
+    box.appendChild(l1); box.appendChild(l2);
+  }catch(e){ console.error("lockCertView:", e); }
+}
+
 function bootFromCertParam(){
   var p = "";
   try{ p = new URLSearchParams(location.search).get("cert") || ""; }catch(e){ p = ""; }
@@ -8321,6 +8342,7 @@ function bootFromCertParam(){
     var rv = $("review"); if(rv) rv.innerHTML = "";
     show("scResult");
     drawCert();
+    lockCertView(d.n, d.sc);
     return true;
   }catch(e){ console.error("cert boot:", e); return false; }
 }
