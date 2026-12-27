@@ -3410,7 +3410,7 @@ const BANK_EN = [
   "gt": "خامسًا: أكمل الجمل بالصيغة الصحيحة للكلمة بين القوسين",
   "ord": 43,
   "type": "essay",
-  "q": "You .................... (mustn't) follow safety rules.",
+  "q": "You .................... (must) follow safety rules.",
   "e": "must",
   "ma": "must"
  },
@@ -3810,7 +3810,7 @@ const BANK_EN = [
   "gt": "خامسًا: أكمل الجمل بالصيغة الصحيحة للكلمة بين القوسين",
   "ord": 67,
   "type": "essay",
-  "q": ".................... (Didn't) explore ideas from only one person or point of view.",
+  "q": ".................... (Don't) explore ideas from only one person or point of view.",
   "e": "Don't",
   "ma": "Don't"
  },
@@ -4224,7 +4224,7 @@ const BANK_EN = [
   "gt": "خامسًا: أكمل الجمل بالصيغة الصحيحة للكلمة بين القوسين",
   "ord": 92,
   "type": "essay",
-  "q": "You .................... (must) make noise in the library.",
+  "q": "You .................... (mustn't) make noise in the library.",
   "e": "mustn't",
   "ma": "mustn't"
  },
@@ -5006,7 +5006,7 @@ const BANK_EN = [
   "gt": "أولًا: اختر الإجابة الصحيحة (المفردات)",
   "ord": 139,
   "type": "mcq",
-  "q": "The storm was very and destroyed many houses.",
+  "q": "The storm was very .................... and destroyed many houses.",
   "o": [
    "powerful",
    "small",
@@ -5026,7 +5026,7 @@ const BANK_EN = [
   "gt": "أولًا: اختر الإجابة الصحيحة (المفردات)",
   "ord": 140,
   "type": "mcq",
-  "q": "When we help others, we make them .",
+  "q": "When we help others, we make them .................... .",
   "o": [
    "angry",
    "happy",
@@ -5066,7 +5066,7 @@ const BANK_EN = [
   "gt": "أولًا: اختر الإجابة الصحيحة (المفردات)",
   "ord": 142,
   "type": "mcq",
-  "q": "The underlined pronoun \"they\" refers to .",
+  "q": "The underlined pronoun \"they\" refers to .................... .",
   "o": [
    "schools",
    "helping",
@@ -5209,7 +5209,7 @@ const BANK_EN = [
   "ord": 150,
   "stim": "The School Garden Project — من كتاب القارئ المقرر (The Reader)",
   "type": "mcq",
-  "q": "Nancy enjoyed .",
+  "q": "Nancy enjoyed .................... .",
   "o": [
    "writing stories",
    "drawing maps",
@@ -6508,7 +6508,7 @@ const BANK_EN = [
   "gt": "خامسًا: أكمل الجمل بالصيغة الصحيحة للكلمة بين القوسين",
   "ord": 228,
   "type": "essay",
-  "q": "You .................... (mustn't) use a strong password to be safe online.",
+  "q": "You .................... (must) use a strong password to be safe online.",
   "e": "You must use a strong password to be safe online.",
   "ma": "You must use a strong password to be safe online."
  },
@@ -7265,7 +7265,7 @@ const BANK_EN = [
   "gt": "خامسًا: أكمل الجمل بالصيغة الصحيحة للكلمة بين القوسين",
   "ord": 273,
   "type": "essay",
-  "q": "You mustn't .................... (told) personal information to strangers online.",
+  "q": "You mustn't .................... (tell) personal information to strangers online.",
   "e": "You mustn't tell personal information to strangers online.",
   "ma": "You mustn't tell personal information to strangers online."
  },
@@ -8062,84 +8062,6 @@ function certFileName(ext){
   return "شهادة-" + name.replace(/\s+/g,"-") + "." + ext;
 }
 
-/* ===== تنزيل الشهادة: بيشتغل على الديسكتوب والموبايل وجوه فيسبوك/إنستجرام ===== */
-var CERT_UA = (navigator.userAgent || "");
-var CERT_IOS = /iPad|iPhone|iPod/.test(CERT_UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-var CERT_INAPP = /FBAN|FBAV|FB_IAB|FB4A|Instagram|Messenger|Line\/|MicroMessenger|Twitter/i.test(CERT_UA);
-
-function certBlobFromURL(url){
-  var parts = String(url).split(",");
-  var mime = (parts[0].match(/data:([^;]+)/) || [])[1] || "image/png";
-  var bin = atob(parts[1] || "");
-  var u8 = new Uint8Array(bin.length);
-  for(var i=0;i<bin.length;i++) u8[i] = bin.charCodeAt(i);
-  return new Blob([u8], {type: mime});
-}
-
-function certPanel(getEl){
-  var box = document.getElementById("certHelp");
-  if(box) return box;
-  var cv = getEl("certCanvas");
-  if(!cv || !cv.parentNode) return null;
-  box = document.createElement("div");
-  box.id = "certHelp";
-  box.style.cssText = "margin:14px auto 0;max-width:720px;text-align:center";
-  var img = document.createElement("img");
-  img.id = "certPreview";
-  img.alt = "الشهادة جاهزة للحفظ";
-  img.style.cssText = "width:100%;border:1px solid #E6DCC4;border-radius:14px;background:#fff;display:block";
-  var p = document.createElement("p");
-  p.style.cssText = "margin:10px 0 6px;font-size:15px;line-height:1.9;color:#3A554F";
-  p.textContent = "لو التحميل ما اشتغلش عندك: اضغط مطوّل على الصورة اللي فوق واختار «حفظ الصورة»، أو افتح الصفحة في Chrome أو Safari وحمّلها من هناك.";
-  var a = document.createElement("a");
-  a.id = "certOpen"; a.target = "_blank"; a.rel = "noopener"; a.href = "#";
-  a.style.cssText = "display:inline-block;font-size:15px;color:#0E7C6B;text-decoration:underline";
-  a.textContent = "افتح الملف في تاب جديد";
-  box.appendChild(img); box.appendChild(p); box.appendChild(a);
-  cv.parentNode.insertBefore(box, cv.nextSibling);
-  return box;
-}
-
-function showCertPreview(imgBlob, fileBlob, getEl){
-  try{
-    if(!imgBlob) return;
-    if(!certPanel(getEl)) return;
-    var img = document.getElementById("certPreview");
-    var lnk = document.getElementById("certOpen");
-    if(img) img.src = URL.createObjectURL(imgBlob);
-    if(lnk) lnk.href = URL.createObjectURL(fileBlob || imgBlob);
-  }catch(e){ console.error("cert preview:", e); }
-}
-
-function certAnchorDownload(blob, filename){
-  try{
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement("a");
-    a.href = url; a.download = filename; a.rel = "noopener";
-    a.style.display = "none";
-    document.body.appendChild(a); a.click();
-    setTimeout(function(){ if(a.parentNode) a.remove(); }, 60000);
-    setTimeout(function(){ URL.revokeObjectURL(url); }, 300000);
-    return true;
-  }catch(e){ console.error("cert download:", e); return false; }
-}
-
-/* مشاركة النظام الأول على الموبايل (جوه فيسبوك وآيفون مفيش تحميل مباشر)، وبعدها التنزيل العادي */
-function deliverCert(blob, filename){
-  if(!blob) return;
-  var file = null;
-  try{ if(typeof File === "function") file = new File([blob], filename, {type: blob.type || "application/octet-stream"}); }catch(e){}
-  var canShareFiles = !!(file && navigator.share && navigator.canShare && navigator.canShare({files:[file]}));
-  if(canShareFiles && (CERT_IOS || CERT_INAPP)){
-    try{
-      var pr = navigator.share({files:[file], title: filename});
-      if(pr && pr.catch) pr.catch(function(err){ if(!err || err.name !== "AbortError") certAnchorDownload(blob, filename); });
-      return;
-    }catch(e){}
-  }
-  certAnchorDownload(blob, filename);
-}
-
 function saveBlob(blob, filename){
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -8192,11 +8114,11 @@ $("certBtn").onclick = ()=>{
   sndTap();
   drawCert(()=>{
     try{
-      const url = $("certCanvas").toDataURL("image/png");
-      const blob = certBlobFromURL(url);
-      showCertPreview(blob, blob, $);
-      deliverCert(blob, certFileName("png"));
-      sendResult("png");
+      $("certCanvas").toBlob((blob)=>{
+        if(!blob){ console.error("PNG export: toBlob رجّع null"); return; }
+        saveBlob(blob, certFileName("png"));
+        sendResult("png");
+      }, "image/png");
     }catch(e){ console.error("PNG export failed:", e); }
   });
 };
@@ -8211,9 +8133,7 @@ $("certPdfBtn").onclick = ()=>{
       const bytes = new Uint8Array(bin.length);
       for(let i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
       const pdf = buildPDF(bytes, cv.width, cv.height);
-      const pdfBlob = new Blob([pdf], {type:"application/pdf"});
-      showCertPreview(certBlobFromURL(cv.toDataURL("image/png")), pdfBlob, $);
-      deliverCert(pdfBlob, certFileName("pdf"));
+      saveBlob(new Blob([pdf], {type:"application/pdf"}), certFileName("pdf"));
       sendResult("pdf");
     }catch(e){ console.error("PDF export failed:", e); }
   });
